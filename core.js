@@ -17,6 +17,12 @@
 
   // The public INNERTUBE web key. YouTube embeds a per-page key, but this one
   // has been stable for years and is used as a fallback when we can't scrape it.
+  // NOT a secret: this is YouTube's own public web-client key, served in the
+  // HTML of every youtube.com page load to every visitor. It carries no
+  // account, billing, or ownership tie to this project — the same key is used
+  // openly by yt-dlp and other public tools. (GitHub's secret scanner flags
+  // it on pattern alone; the alert has been reviewed and dismissed as a false
+  // positive — see repo Security tab.)
   var FALLBACK_KEY = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8";
 
   // ──────────────────────────────────────────────────────────────
