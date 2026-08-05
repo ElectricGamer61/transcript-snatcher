@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "YT Transcript Grabber",
+  "version": "2.6.1",
+  "description": "Instantly grab the transcript of the current YouTube video (or pasted URLs). Copy it or save it as a text file.",
+  "permissions": ["activeTab", "scripting", "tabs", "storage", "unlimitedStorage", "alarms", "downloads"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YT Transcript Grabber",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["core.js", "content.js", "select.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "grab-and-copy": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Grab the current video's transcript and copy it"
+    }
+  }
+}
